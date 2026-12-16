@@ -24,9 +24,7 @@ java-oop-termo/
 │   └── palavras.txt
 ├── docs/
 │   └── media/
-│       ├── final-statistics.png
-│       ├── gameplay-board.png
-│       └── login-screen.png
+│       └── preview.png
 └── src/
     └── termo/
         ├── Main.java
@@ -113,26 +111,9 @@ java -jar bin/termo.jar
 
 ## 6. Screenshots & Media
 
-### Gameplay Board & Virtual Keyboard
-
 <p align="center">
-  <img src="docs/media/gameplay-board.png" alt="Gameplay Board" width="360" />
+  <img src="docs/media/preview.png" alt="Java OOP TERMO Swing UI Preview" width="820" />
 </p>
-
-<table>
-  <tr>
-    <th align="center">Login &amp; Registration</th>
-    <th align="center">End-of-Session Statistics</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">
-      <img src="docs/media/login-screen.png" alt="Login Screen" width="360" />
-    </td>
-    <td align="center" valign="middle">
-      <img src="docs/media/final-statistics.png" alt="Final Statistics" width="240" />
-    </td>
-  </tr>
-</table>
 
 ## 7. Limitations & Next Steps
 
