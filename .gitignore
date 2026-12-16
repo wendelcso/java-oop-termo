@@ -1,0 +1,21 @@
+# Compiled outputs and build directories
+bin/
+build/
+*.class
+*.jar
+*.o
+*.exe
+*.out
+
+# Runtime persisted user/statistics data
+*.dat
+data/*.dat
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
