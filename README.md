@@ -22,11 +22,6 @@ java-oop-termo/
 ├── README.md
 ├── data/
 │   └── palavras.txt
-├── docs/
-│   └── media/
-│       ├── final-statistics.png
-│       ├── gameplay-board.png
-│       └── login-screen.png
 └── src/
     └── termo/
         ├── Main.java
@@ -66,8 +61,8 @@ java-oop-termo/
 ## 4. Prerequisites & Environment Variables
 
 - **Java Development Kit (JDK) 22 or newer:** Required because `TecladoVirtual.java` uses unnamed lambda parameters (`_ ->`, finalized in Java 22 / JEP 456). Compilation and packaging were verified with JDK 24.0.2.
-- **Desktop GUI Environment:** A graphical display server (Windows desktop, macOS, or X11/Wayland) is required to run the Swing/AWT interface.
-- **GNU Make (optional):** Needed only if using the `Makefile` targets on POSIX shells, WSL, or Git Bash.
+- **Desktop GUI Environment:** A graphical display session (native Windows, macOS, or Linux X11/Wayland) is required to run the Swing/AWT interface. Under WSL, compiling works with JDK 22+, while launching the GUI requires WSLg or an X11 server (otherwise Swing throws `HeadlessException`).
+- **GNU Make (optional):** Needed only if using the `Makefile` targets (Linux, macOS, or Git Bash; WSL supports build/clean targets).
 - **Environment Variables:** None are used or required by this application.
 
 ## 5. Installation, Build & Run Commands
@@ -99,42 +94,21 @@ jar cfm bin/termo.jar MANIFEST.MF -C build .
 java -jar bin/termo.jar
 ```
 
-### Build Targets via `Makefile` (POSIX / Git Bash / WSL)
+### Build Targets via `Makefile` (Linux / macOS / Git Bash)
 
 - `make` or `make bjar`: compiles `.class` files into `build/` and packages `bin/termo.jar`.
 - `make bclasses`: compiles `.class` files into `build/` only.
 - `make run`: executes `java -jar ./bin/termo.jar`, or exits with code `1` if `./bin/termo.jar` has not been built.
 - `make clean`: removes `./build` and all files under `./bin/`.
 
+> On WSL without WSLg/X11, run `java -jar bin/termo.jar` from native Windows PowerShell/JDK instead.
+
 ### Dictionary Input Format & Runtime Output
 
 - `data/palavras.txt` contains 1,003 lines (1,000 unique five-letter Portuguese words and 3 blank lines). Lines whose trimmed length is not `5` are skipped with a warning printed to `stderr`.
 - At runtime, user accounts and statistics (`totalDeJogos`, `partidasGanhas`, `partidasPerdidas`, `sequenciaVitoriasAtual`, `melhorSequenciaVitorias`) are serialized to `data/usuarios.dat` (gitignored).
 
-## 6. Screenshots & Media
-
-### Gameplay Board & Virtual Keyboard
-
-<p align="center">
-  <img src="docs/media/gameplay-board.png" alt="Gameplay Board" width="360" />
-</p>
-
-<table>
-  <tr>
-    <th align="center">Login &amp; Registration</th>
-    <th align="center">End-of-Session Statistics</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">
-      <img src="docs/media/login-screen.png" alt="Login Screen" width="360" />
-    </td>
-    <td align="center" valign="middle">
-      <img src="docs/media/final-statistics.png" alt="Final Statistics" width="240" />
-    </td>
-  </tr>
-</table>
-
-## 7. Limitations & Next Steps
+## 6. Limitations & Next Steps
 
 - **Plaintext Credential Storage:** `Usuario` stores `senha` as a plaintext `String` serialized via Java object serialization in `data/usuarios.dat`. Replace with salted password hashing (e.g., PBKDF2 or BCrypt) and a structured storage format such as JSON or SQLite.
 - **Linear Dictionary Lookup:** `TelaPrincipal` validates guesses using `List.contains` ($O(n)$) against `palavrasDisponiveis`. Indexing normalized words in a `Set<String>` reduces lookup to $O(1)$.
