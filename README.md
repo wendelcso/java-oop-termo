@@ -113,11 +113,26 @@ java -jar bin/termo.jar
 
 ## 6. Screenshots & Media
 
-| Screen | Preview |
-| :--- | :--- |
-| Login & Registration | ![Login Screen](docs/media/login-screen.png) |
-| Gameplay Board & Virtual Keyboard | ![Gameplay Board](docs/media/gameplay-board.png) |
-| End-of-Session Statistics Dialog | ![Final Statistics](docs/media/final-statistics.png) |
+### Gameplay Board & Virtual Keyboard
+
+<p align="center">
+  <img src="docs/media/gameplay-board.png" alt="Gameplay Board" width="360" />
+</p>
+
+<table>
+  <tr>
+    <th align="center">Login &amp; Registration</th>
+    <th align="center">End-of-Session Statistics</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle">
+      <img src="docs/media/login-screen.png" alt="Login Screen" width="360" />
+    </td>
+    <td align="center" valign="middle">
+      <img src="docs/media/final-statistics.png" alt="Final Statistics" width="240" />
+    </td>
+  </tr>
+</table>
 
 ## 7. Limitations & Next Steps
 
