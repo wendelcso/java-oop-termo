@@ -22,6 +22,11 @@ java-oop-termo/
 ├── README.md
 ├── data/
 │   └── palavras.txt
+├── docs/
+│   └── media/
+│       ├── final-statistics.png
+│       ├── gameplay-board.png
+│       └── login-screen.png
 └── src/
     └── termo/
         ├── Main.java
@@ -107,8 +112,6 @@ java -jar bin/termo.jar
 - At runtime, user accounts and statistics (`totalDeJogos`, `partidasGanhas`, `partidasPerdidas`, `sequenciaVitoriasAtual`, `melhorSequenciaVitorias`) are serialized to `data/usuarios.dat` (gitignored).
 
 ## 6. Screenshots & Media
-
-<!-- TODO: Capture and commit UI screenshots under docs/media/ -->
 
 | Screen | Preview |
 | :--- | :--- |
